@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+data/
+# Local Claude/editor settings (machine paths)
+.claude/
+*.log
+# Raw project files waiting to be cleaned (never published)
+files/_staging-area10/

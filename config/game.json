@@ -1,0 +1,44 @@
+{
+  "templateListId": "901421142999",
+  "quizModel": "claude-opus-5-5",
+  "coins": {
+    "base": 10,
+    "multiplier": { "urgent": 3, "high": 2 },
+    "castleBonus": 50,
+    "quizCorrect": 5,
+    "blockCoin": 2,
+    "maxCollected": 80
+  },
+  "worlds": [
+    { "id": 1, "name": "Groundbreaking", "theme": "site" },
+    { "id": 2, "name": "Mechanical Room", "theme": "mech" },
+    { "id": 3, "name": "Plumbing Underground", "theme": "plumb" },
+    { "id": 4, "name": "Topping Out", "theme": "tower" }
+  ],
+  "castlePatterns": ["Week \\d Delivery", "Gate Review", "^Complete Onboarding Plan$"],
+  "categoryWorld": {
+    "Culture & Company": 1,
+    "Tools & Systems": 1,
+    "Communication": 1,
+    "Compliance & Policies": 1,
+    "Role Training": 2,
+    "Shadowing / Observation": 2,
+    "Manager Review": 4,
+    "Deliveries": 4
+  },
+  "keywordWorld": [
+    { "pattern": "plumb|clash|navisworks|trap seal|backflow|fixture", "world": 3 },
+    { "pattern": "evolve|revit|fabrication|module|famil|hanger|mep", "world": 2 },
+    { "pattern": "sheet|deliver|submittal|bom|export|qc|quality check", "world": 4 }
+  ],
+  "powerUps": {
+    "Culture & Company": { "name": "Golden Hard Hat", "icon": "hat" },
+    "Tools & Systems": { "name": "Tool Belt", "icon": "belt" },
+    "Communication": { "name": "Walkie-Talkie", "icon": "radio" },
+    "Role Training": { "name": "Tape Measure", "icon": "tape" },
+    "Compliance & Policies": { "name": "Safety Vest", "icon": "vest" },
+    "Shadowing / Observation": { "name": "Site Goggles", "icon": "goggles" },
+    "Manager Review": { "name": "Stamp of Approval", "icon": "stamp" },
+    "Deliveries": { "name": "Stamp of Approval", "icon": "stamp" }
+  }
+}

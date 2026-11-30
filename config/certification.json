@@ -1,0 +1,101 @@
+{
+  "title": "CTS Certified BIM Modeler",
+  "contactEmail": "lcuadros@ctsbim.com",
+  "exclude": [
+    "Rippling Setup & Collaborator Onboarding",
+    "ClickUp for Beginners",
+    "Confirm CTS Platforms Access",
+    "Welcome to the Team",
+    "CTS Introduction",
+    "CTS Communications & Collaboration Overview",
+    "Complete Onboarding Plan",
+    "CTS Code of Conduct",
+    "Roles and Responsibilities",
+    "Onboarding SAT Training",
+    "Builders Story",
+    "CTS Production Meeting Lessons",
+    "Tips for Working Remote",
+    "Quality Check Training Day - In project"
+  ],
+  "libraryExclude": ["cts-code-of-conduct", "bim-engineer-roles-and-responsibilities"],
+  "stripLinks": ["clickup.com", "clickup-attachments.com"],
+  "dropSections": ["Reviewer", "Reviewer check", "Important"],
+  "dropWarningNotes": true,
+  "categoryRename": { "Manager Review": "Deliveries" },
+  "overrides": {
+    "Effective Communication": {
+      "markdown": "**Objective:**\nBuild strong communication habits for team and remote work, the way BIM projects run.\n\n**Free course:**\n[Effective communication in the workplace](https://www.open.edu/openlearn/money-business/effective-communication-the-workplace/content-section-overview) – The Open University (OpenLearn). Free, no account needed to read. Do **Weeks 1, 2 and 8** (about 9 hours): why communication matters, listening and questioning, self-awareness and trust, and working and meeting remotely. The other weeks are optional.\n\nOptional extra: [Hybrid working: digital communication and collaboration](https://www.open.edu/openlearn/digital-computing/hybrid-working-digital-communication-and-collaboration/content-section-overview) – OpenLearn, 12 hours.\n\n**Instructions:**\n1. **Course:** read Weeks 1, 2 and 8 and try the activities as you go.\n2. **Answer the following questions in your hand-in:**\n- What three things make communication at work effective, in your own words?\n- Why is effective communication important when working remotely?\n- List 2 possible issues caused by poor communication in BIM projects.\n- Are you an effective communicator? Why?"
+    },
+    "Revit MEP Fundamentals Training": {
+      "markdown": "## 📘 Revit Fundamentals for MEP\n### Objective\nDevelop a solid understanding of Revit fundamentals and MEP workflows: how Revit projects are organized, how MEP systems are modeled, and how drawings are created and documented. These skills are the foundation for the rest of the certification.\n\n### Software\nThis certification uses **Revit**, **Navisworks**, **eVolve Mechanical** and **Bluebeam Revu**. You don't need to buy anything: Autodesk (Revit, Navisworks), eVolve and Bluebeam all offer free trials on their websites. Trials only last a few weeks, so start each one when you reach the module that needs it.\n\n* * *\n\n### Free courses (Autodesk Learn, free Autodesk account)\n1. [Foundations of Revit](https://www.autodesk.com/learn/ondemand/course/foundations-of-revit) – 1 h 30 min. The interface, project browser, properties, views, families and parameters, tags and schedules. The examples are architectural; the basics are the same for MEP.\n2. [Introduction to BIM for MEP design](https://www.autodesk.com/learn/ondemand/course/introduction-to-bim-for-mep-design) – about 8 h. MEP projects from a template, systems as connected elements, mechanical, electrical and plumbing systems, views, schedules and a mechanical floor plan sheet. **Download the practice files** for each module and follow along.\n3. [Working with MEP view templates in Revit](https://www.autodesk.com/learn/ondemand/module/working-with-mep-view-templates-in-revit) – 25 min, for the visibility and view templates topic.\n\n### Instructions\nGo through the topics below in order. For each one, focus on understanding the concepts, not just the commands, and answer its reflection questions in your hand-in.\n\n### Before you build this stage, confirm that:\n- You went through every topic.\n- You answered all reflection questions.\n- You followed the exercises with the course practice files.\n- You understand the basic workflow of creating, organizing, and documenting MEP systems in Revit."
+    },
+    "Revit MEP Families": {
+      "markdown": "**Task: Revit MEP Families 🔧**\nLevel up your Revit family-building skills: a free course on MEP families, then hands-on practice creating a real component from a manufacturer catalog.\n\n**What you'll do:**\n📚 **Learn** — the **Family concepts** module of Autodesk's [Revit for Mechanical Design Professional Certification Prep](https://www.autodesk.com/learn/ondemand/course/revit-mechanical-design-cert-prep) (about 1 h 25 min, free Autodesk account): MEP connectors, system vs component families, the family creation workflow, category and part type, hosting and parameters. Then watch [Creating a pipe accessory](https://www.youtube.com/watch?v=Q3YDx_YTIpg) (11 min), which builds a valve family to set sizes.\n🛠️ **Practice exercise** — create a **Check Valve family** in **4\" and 6\"** sizes, following the specs in the attached NIBCO Class 125 Iron Body Check Valve catalog.\n\n📌 _Pay close attention to the dimensions, connection types, and material specs in the catalog. Accuracy matters: families like this get used on real projects._"
+    },
+    "Enroll in Revit MEP Families Course": {
+      "name": "Learn MEP Families",
+      "markdown": "**Subtask 1: Learn MEP families**\nWork through the **Family concepts** module of [Revit for Mechanical Design Professional Certification Prep](https://www.autodesk.com/learn/ondemand/course/revit-mechanical-design-cert-prep/unit/5JdD4p8VDGhdTNfbMBbQDe) on Autodesk Learn (free account), then watch [Creating a pipe accessory](https://www.youtube.com/watch?v=Q3YDx_YTIpg) (11 min). This gives you the foundation for the practice exercise in the next topic."
+    },
+    "CTS Standards Shop Drawings": {
+      "markdown": "**Objective:**\nUnderstand why drawing standards matter and how they keep shop drawings accurate, consistent and trusted by the client.\n\n**Free courses (Procore Learning, free registration):**\n- [Intro to Drawings](https://learn.procore.com/intro-to-drawings) – 1 h. How a drawing set is organized by discipline; plans, sections, elevations, details and schedules; formats and symbols.\n- [Intro to Specifications](https://learn.procore.com/intro-to-specifications) – 1 h. The project manual, CSI MasterFormat, and how specs and drawings work together.\n\nThen read [CTS BIM Standards: Naming Convention](/certification/library/cts-bim-standards-naming-convention) and [CTS Revit Naming Structure](/certification/library/cts-revit-naming-structure) in the Library.\n\n**Answer the following questions in your hand-in:**\n1. Why do we use a standardized title block in CTS?\n2. What are two risks of not following drawing standards?\n3. How does standardization improve efficiency in construction projects?"
+    },
+    "Revit Template Walkthrough": {
+      "markdown": "**Objective:**\nUnderstand how a Revit project template sets standard settings, title blocks, annotation styles and views, so every project starts the same way.\n\n**Free material:**\n- [Project Templates](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Customize/files/GUID-4C16B54A-7ADA-4DEB-A278-C199B1BC4207.htm) – Revit Help, about 30–45 min of reading, including *Best Practices: Project Templates*. Short version: [Revit project templates](https://www.autodesk.com/learn/ondemand/tutorial/revit-project-templates) (5 min).\n- [Working with MEP view templates in Revit](https://www.autodesk.com/learn/ondemand/module/working-with-mep-view-templates-in-revit) – Autodesk Learn, 25 min (free account).\n- Optional: [Maximizing Revit MEP: Taking Your Projects to the Next Level](https://www.autodesk.com/autodesk-university/class/Maximizing-Revit-MEP-Taking-Your-Projects-to-the-Next-Level-2024) – Autodesk University 2024 class (57 min) on MEP template best practices.\n\nThen read [01 - Model Setup](/certification/library/01-model-setup-sop) in the Library to see how CTS starts a project from its template.\n\n**Answer the following questions in your hand-in:**\n1. Why does CTS use a standardized Revit template?\n2. List 3 key elements included in the CTS Revit template.\n3. How does starting with the template save time and reduce errors?\n4. What challenges might occur if a project does not use the CTS template?"
+    },
+    "W4.10 30-Day Gate Review": {
+      "name": "W4.10 Package Self-Review",
+      "markdown": "**WEEK 4 · DELIVERABLES** · `DO` · 2h · depends on W4.9\n\n### Objective\nLook at your whole Area 10 package the way a reviewer would, before anyone else does.\n\n### What to review\nThe complete package you produced across weeks 2, 3 and 4:\n\n- The model: mechanical, plumbing, supports\n- The clash report\n- The field points\n- The eight sheets\n- The BOM\n- Your self-audit from W4.8\n\n### How it works\nTreat it as **pass or not pass**, not a score. If a step does not hold up, redo it before you call the package done, because everything downstream depends on it.\n\n### Your hand-in\nWrite in your hand-in:\n1. What you are least confident about in this package, and why\n2. What you would do differently if you started Area 10 again\n3. What took longest, and whether that matches your estimate from W2.7\n\n* * *\n\n**End of Week 4.** Total estimated: 31h."
+    }
+  },
+  "rewrite": [
+    { "find": "^- \\[x\\]", "replace": "- [ ]" },
+    { "find": "\\*\\*Book 30 minutes with your reviewer\\.\\*\\* Bring the scope and the question list\\. You run the meeting\\.", "replace": "**Prepare the kickoff.** Write a short agenda you would use to walk a reviewer through your scope and your questions." },
+    { "find": ", and meeting minutes with decisions", "replace": ", and your kickoff agenda" },
+    { "find": "Post in the comments and tag your reviewer\\.", "replace": "Write it down in your hand-in and move on." },
+    { "find": "^(\\d+\\.\\s*)Confirm the `G:` drive is mapped on your machine\\.", "replace": "$1Download the CTS fabrication database from **Files for this module** and unzip it on your machine." },
+    { "find": "Path: `G:\\\\Shared drives\\\\BIM MANAGEMENT\\\\07\\.CTS FABRICATION DATABASE`", "replace": "Point it to the folder you unzipped." },
+    { "find": "from `G:\\\\Shared drives\\\\BIM MANAGEMENT\\\\02\\.REVIT\\\\03-SHARED_PARAMETER_KEYNOTES`", "replace": "from **Files for this module**" },
+    { "find": "`11\\.TRAINING > 07\\.ONBOARDING PROJECTS TRAINEE > 99999-PROJECT ONB TRAINEE`", "replace": "the Area 10 training project in **Files for this module**" },
+    { "find": "\\*\\*Inventory the project folder\\.\\*\\* List every file you find, what it is, and its date\\. Cover `01-PROJECT DATA` \\(design drawings, specifications, schedules, submittals\\), `02-WORKING BIM` and `03-DELIVERABLES`\\.", "replace": "**Inventory the project files.** List every file in **Files for this module**, what it is, and its date: the drawing set, the revised sheets, the specification sections, the submittals and the training model (in W2.2)." },
+    { "find": "Open `DB-138_SEP_IFC_100pct_260324\\.pdf`\\.", "replace": "Open **Area 10 - Drawings (training).pdf**, plus the three **REV 01** sheets that replace sheets of the set." },
+    { "find": "In `05-SUBMITTALS`, identify", "replace": "In the **Submittal** files, identify" },
+    { "find": "06\\.4 - SEP - View Templates", "replace": "06.4 - Project View Templates" },
+    { "find": "^- \\[[ x]\\] \\*\\*Update Your Evolve Username\\*\\*\\n.*\\n.*\\n?", "replace": "" },
+    { "find": "\\[[^\\]]*\\]\\(https://learning\\.evolvemep\\.com/users/enrol_group[^)]*\\)", "replace": "[Evolve University](https://learning.evolvemep.com)" },
+    { "find": "Use the following key during registration:\\s*\\n\\*\\*Construction Technology Studio\\*\\*", "replace": "Create a free account." },
+    { "find": "^(- \\[[ x]\\] )\\*\\*Request a License\\*\\*\\nComplete the license request form\\.\\n.*", "replace": "$1**Get a License**\nStart a trial from the [Evolve website](https://evolvemep.com), or use a license you already have." },
+    { "find": "Tag the appropriate person or team for support", "replace": "Describe it in your hand-in" },
+    { "find": "Open Revit and apply the correct workstation settings\\.", "replace": "Open Revit and apply the correct workstation settings. Point Evolve's shared parameter file to **eVolveMechanicalSharedParameterDefinitions.txt** from **Files for this module**." },
+    { "find": "Log in to LinkedIn Learning with the \\*\\*CTS Training account\\*\\*\\. The login is saved in \\*\\*LastPass > BIM Team Accounts\\*\\*\\. If you don't have access to that folder, ask your BIM Manager\\.", "replace": "Use your own LinkedIn Learning account. Many public libraries and LinkedIn Premium include it, and LinkedIn offers a free trial." },
+    { "find": "Log in with the CTS Training account \\(see Access above\\)\\.", "replace": "Log in to LinkedIn Learning (see Access above)." },
+    { "find": "Understanding your personality type will help us tailor your onboarding experience and support your integration into the team\\. It will also provide insights into how we can best collaborate and communicate with you\\.", "replace": "Knowing your type helps you reflect on how you work and communicate, and it helps CTS get to know the people in its talent pool." },
+    { "find": "\\n?If you have any questions or need assistance, please feel free to reach out in the comments\\.", "replace": "" },
+    { "find": "fill out The CTS Mindset Feedback form and write down", "replace": "write down, in your hand-in," },
+    { "find": " Revisit once the real Evolve timings are confirmed\\.", "replace": "" },
+    { "find": "Post a comment confirming:", "replace": "Hand in a note confirming:" },
+    { "find": "Post a comment answering:", "replace": "Answer in your hand-in:" },
+    { "find": "in the comments section( of this task)?", "replace": "in your hand-in" },
+    { "find": "in the comments( of this task)?", "replace": "in your hand-in" },
+    { "find": "attach it to this task", "replace": "hand it in below" },
+    { "find": "attached to this task", "replace": "handed in below" },
+    { "find": "^.*Tag \\[@[^\\]]+\\]\\(#user_mention#\\d+\\).*\\n?", "replace": "" },
+    { "find": "\\s*\\[@[^\\]]+\\]\\(#user_mention#\\d+\\)", "replace": "" },
+    { "find": "user CTS - Luisa is", "replace": "one user is", "flags": "gm" },
+    { "find": "CTS - Natalia is", "replace": "another user is", "flags": "gm" },
+    { "find": "If you are CTS - Paula and you try to modify an exterior wall, user CTS - Luisa will receive", "replace": "If a third user tries to modify an exterior wall, the first user will receive", "flags": "gm" },
+    { "find": "Attach your completed markup documents to the task", "replace": "Hand in your completed markup documents below" },
+    { "find": "\\((?:BKI)\\)", "replace": "(Mech Sub)", "flags": "gm" },
+    { "find": "\\((?:MCDEAN|MCD)\\)", "replace": "(Elec Sub)", "flags": "gm" },
+    { "find": "\\((?:ADV)\\)", "replace": "(FP Sub)", "flags": "gm" },
+    { "find": "\\((?:BHW)\\)", "replace": "(Duct Sub)", "flags": "gm" }
+  ],
+  "exam": {
+    "name": "CTS Certification Final Exam",
+    "questions": 30,
+    "minPool": 10,
+    "passPct": 80,
+    "maxAttempts": 3,
+    "cooldownHours": 24,
+    "examQuestionsPerModule": 4
+  }
+}

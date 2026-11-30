@@ -1,0 +1,35 @@
+# Render Blueprint: one Node web service that serves the game and the API.
+#
+# DEMO (now): the free instance. It sleeps after 15 min without visits (about 1 min to wake up) and has no disk,
+# so sign-ups, CVs and progress are wiped on every restart. DEMO_MODE=1 shows a banner that says so.
+#
+# PRODUCTION (once approved): in the Render dashboard, change this service's instance type to Starter, add a disk
+# (name "data", mount path /var/data, 1 GB), set DATA_DIR=/var/data and delete DEMO_MODE. Same service, same URL.
+# Or edit this file: plan: starter, the disk block below, DATA_DIR, and no DEMO_MODE.
+services:
+  - type: web
+    name: cts-30-day-build
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/auth/config
+    # disk:                # paid instances only
+    #   name: data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DEMO_MODE
+        value: "1"
+      # - key: DATA_DIR     # with the disk
+      #   value: /var/data
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: PUBLIC_URL # e.g. https://cts-30-day-build.onrender.com (certificate QR codes)
+        sync: false
