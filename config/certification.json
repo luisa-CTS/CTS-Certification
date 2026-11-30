@@ -87,7 +87,15 @@
     { "find": "\\((?:BKI)\\)", "replace": "(Mech Sub)", "flags": "gm" },
     { "find": "\\((?:MCDEAN|MCD)\\)", "replace": "(Elec Sub)", "flags": "gm" },
     { "find": "\\((?:ADV)\\)", "replace": "(FP Sub)", "flags": "gm" },
-    { "find": "\\((?:BHW)\\)", "replace": "(Duct Sub)", "flags": "gm" }
+    { "find": "\\((?:BHW)\\)", "replace": "(Duct Sub)", "flags": "gm" },
+    { "find": "^(\\*\\s+)Training File\\s*$", "replace": "$1[Area 10 training model](https://drive.google.com/file/d/1v568c9kLHUPt4VqLzFoCC5e-_Kz8CioX/view) (Revit 2025, about 140 MB)" },
+    { "find": "Copy the training file into your own folder\\.", "replace": "Download the [Area 10 training model](https://drive.google.com/file/d/1v568c9kLHUPt4VqLzFoCC5e-_Kz8CioX/view) (Revit 2025, about 140 MB) and copy it into your own folder." },
+    { "find": "Load the three reference links and confirm alignment in both a 3D view and a plan view\\. No offset, no rotation, no elevation difference\\.", "replace": "The training file comes without its reference links (they belong to the real project). In your summary, list the links a real project would load here (structure, mechanical, electrical) and how you would confirm they align in a 3D view and a plan view: no offset, no rotation, no elevation difference." },
+    { "find": "All three links load and align", "replace": "You can explain how you would check that the links align" },
+    { "find": "Create one workset per linked model, each with the `Z-` prefix: `Z-Structure`, `Z-Mechanical`, `Z-Electrical`, matching the three links in the file\\.", "replace": "Create one workset per linked model a real project would have, each with the `Z-` prefix: `Z-Structure`, `Z-Mechanical`, `Z-Electrical`. The training file has no links, so these stay empty." },
+    { "find": "Create one workset per linked model, each with the Z- prefix: Z-Structure, Z-Mechanical, Z-Electrical, matching the three links in the file\\.", "replace": "Create one workset per linked model a real project would have, each with the Z- prefix: Z-Structure, Z-Mechanical, Z-Electrical. The training file has no links, so these stay empty." },
+    { "find": "Every link has its own (`?)Z-(`?) workset", "replace": "Each link a real project would have gets its own $1Z-$2 workset" },
+    { "find": "Export your NWC and build the NWF with the reference links\\.", "replace": "Export your NWC and build the NWF from it. The training project has no reference models, so the NWF holds your own model only." }
   ],
   "exam": {
     "name": "CTS Certification Final Exam",

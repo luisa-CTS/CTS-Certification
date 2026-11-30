@@ -119,4 +119,18 @@ app.listen(port, () => {
   if (templateIsDemo()) console.log("config/template.json missing: using the built-in demo template.");
   if (!googleClientId()) console.log("GOOGLE_CLIENT_ID missing: Google Sign-In is disabled.");
   if (devLoginEnabled()) console.log("DEV_LOGIN=1: unverified email sign-in is ON. Local testing only.");
+  keepDemoAwake();
 });
+
+/**
+ * Render's free plan stops the server after 15 minutes without visits, and the restart wipes `data/`.
+ * In the demo the server visits its own public address every 10 minutes so it stays up between visits.
+ * Render sets RENDER_EXTERNAL_URL; locally neither URL is set, so nothing runs.
+ */
+function keepDemoAwake() {
+  const url = process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL;
+  if (process.env.DEMO_MODE !== "1" || !url) return;
+  const ping = () => fetch(new URL("/api/auth/config", url)).catch(() => undefined);
+  setInterval(ping, 10 * 60_000).unref();
+  console.log(`DEMO_MODE: visiting ${url} every 10 minutes so the free instance doesn't sleep.`);
+}

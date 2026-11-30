@@ -94,7 +94,7 @@ Open http://localhost:5173.
 | `GOOGLE_CLIENT_ID` | Google OAuth Web client ID (Internal consent screen, origin `http://localhost:5173`) |
 | `SESSION_SECRET` | Long random string that signs the session cookie |
 | `ANTHROPIC_API_KEY` | Only for **Generate missing quizzes** |
-| `PUBLIC_URL` | Public address used in certificate QR codes and verify links (e.g. `https://cts-30-day-build.onrender.com`). Defaults to the address the request came in on |
+| `PUBLIC_URL` | Public address used in certificate QR codes and verify links (e.g. `https://cts-certification.onrender.com`). Defaults to the address the request came in on |
 | `DEV_LOGIN` | `1` allows typing an email without Google. Local testing only; keep `0` |
 
 Managers are listed in `config/access.json`. Crew, check-ins and quizzes are stored in `data/` (`DATA_DIR`).
@@ -103,11 +103,14 @@ Managers are listed in `config/access.json`. Crew, check-ins and quizzes are sto
 
 `render.yaml` defines one web service. **Right now it's the free demo**: the free instance sleeps after 15 minutes
 without visits (about a minute to wake up) and has no disk, so sign-ups, CVs and progress are wiped whenever it
-restarts. `DEMO_MODE=1` shows a small "DEMO" tag in the app that says so.
+restarts. `DEMO_MODE=1` shows a small "DEMO" tag in the app that says so, and makes the server visit its own address
+every 10 minutes so it doesn't fall asleep between visits (about 744 of the 750 free hours a month). Data is still
+wiped on every deploy and whenever Render restarts the instance. Set `SESSION_SECRET` so a restart doesn't sign
+everyone out.
 
 1. Put the project in a private GitHub repository.
 2. In Render: **New → Blueprint**, then pick the repo. Set `GOOGLE_CLIENT_ID` (and optionally `ANTHROPIC_API_KEY`) when asked.
-3. In Google Cloud, add the Render URL (e.g. `https://cts-30-day-build.onrender.com`) to the OAuth client's
+3. In Google Cloud, add the Render URL (`https://cts-certification.onrender.com`) to the OAuth client's
    **Authorized JavaScript origins**.
 
 **Going to production** (same service, same URL): change the instance type to **Starter** (about US$ 7/month),
