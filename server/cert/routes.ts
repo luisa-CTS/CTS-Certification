@@ -148,7 +148,7 @@ certRouter.get("/me", (req, res) => {
 certRouter.get("/verify/:certId", (req, res) => {
   const c = getCertificate(req.params.certId);
   const body: VerifyResult = c
-    ? { valid: true, id: c.id, name: c.name, pct: c.pct, issuedAt: c.issuedAt }
+    ? { valid: true, id: c.id, name: c.name, pct: c.pct, issuedAt: c.issuedAt, title: cert.title }
     : { valid: false, id: req.params.certId };
   res.json(body);
 });
@@ -403,7 +403,10 @@ certRouter.get("/certificate.pdf", requireCandidate, wrap(async (req, res) => {
   const c = cand(res);
   const certificate = c.certificateId ? getCertificate(c.certificateId) : null;
   if (!certificate) return res.status(404).json({ error: "Pass the final exam to get your certificate." });
-  const pdf = await certificatePdf(certificate, baseUrl(req));
+  // The hero is drawn as the player has it now, so gear bought after passing still shows up on a re-download.
+  const view = candidateView(c);
+  const look = { earned: view.powerUps.filter((p) => p.earned).map((p) => p.icon), wearing: view.locker.wearing };
+  const pdf = await certificatePdf(certificate, baseUrl(req), look);
   res.setHeader("Content-Type", "application/pdf");
   res.setHeader("Content-Disposition", `inline; filename="CTS-Certificate-${certificate.id}.pdf"`);
   res.send(pdf);

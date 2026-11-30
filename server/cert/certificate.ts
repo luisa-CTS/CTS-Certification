@@ -1,7 +1,10 @@
-// Draws the CTS certificate as a one-page landscape PDF with a QR code to its public verification page.
+// Draws the CTS certificate as a one-page landscape PDF with a QR code to its public verification page
+// and the player's hero as it finished the game (gear worn + power-ups earned).
 import { createRequire } from "node:module";
 import PDFDocument from "pdfkit";
 import QRCode from "qrcode";
+import { DEFAULT_WEAR, type GearSlot } from "../../shared/gear";
+import { heroPalette, heroRows } from "../../shared/hero";
 import type { Certificate } from "../../shared/types";
 import { cert } from "./content";
 
@@ -16,7 +19,31 @@ const GRAY = "#A1A1A1";
 
 export const verifyUrl = (baseUrl: string, id: string) => `${baseUrl.replace(/\/+$/, "")}/verify/${encodeURIComponent(id)}`;
 
-export async function certificatePdf(c: Certificate, baseUrl: string): Promise<Buffer> {
+/** How the player's hero looks: power-up icons earned and gear worn (see shared/hero.ts). */
+export interface HeroLook {
+  earned: string[];
+  wearing: Record<GearSlot, string>;
+}
+
+/** Draws the hero in its victory pose as vector pixels, `px` points per pixel, top-centered on (cx, top). */
+function drawHero(doc: PDFKit.PDFDocument, look: HeroLook, cx: number, top: number, px: number) {
+  const earned = new Set(look.earned);
+  const pal = heroPalette(earned, look.wearing);
+  const rows = heroRows("victory", earned, look.wearing);
+  const left = cx - (Math.max(...rows.map((r) => r.length)) * px) / 2;
+  // One rectangle per run of same-colored pixels, a hair oversized so viewers don't show seams between them.
+  rows.forEach((row, y) => {
+    for (let x = 0; x < row.length;) {
+      const color = pal[row[x]];
+      let end = x + 1;
+      while (end < row.length && row[end] === row[x]) end++;
+      if (color) doc.rect(left + x * px, top + y * px, (end - x) * px + 0.3, px + 0.3).fill(color);
+      x = end;
+    }
+  });
+}
+
+export async function certificatePdf(c: Certificate, baseUrl: string, look: HeroLook = { earned: [], wearing: DEFAULT_WEAR }): Promise<Buffer> {
   const url = verifyUrl(baseUrl, c.id);
   const qr = await QRCode.toBuffer(url, { margin: 1, width: 240, color: { dark: NAVY, light: WHITE } });
 
@@ -46,14 +73,22 @@ export async function certificatePdf(c: Certificate, baseUrl: string): Promise<B
   doc.fillColor(WHITE).font("Helvetica").fontSize(24).text("cts", 60, 60, { width: 58, align: "center" });
   doc.fillColor(ORANGE).font("Bebas").fontSize(13).text("CONSTRUCTION\nTECHNOLOGY\nSTUDIO", 126, 55, { lineGap: -3 });
 
-  doc.fillColor(GRAY).font("Bebas").fontSize(16).text("NO BULL. JUST BUILD.", 0, 64, { width: W - 60, align: "right" });
-
-  // Headline.
+  // Headline. The left column stops before the hero/stamp column; long names and titles shrink to one line.
+  const LEFT_W = W - 340;
+  const fit = (text: string, max: number, min: number) => {
+    doc.font("Bebas");
+    let size = max;
+    while (size > min && doc.fontSize(size).widthOfString(text) > LEFT_W) size -= 2;
+    return size;
+  };
   doc.fillColor(WHITE).font("Bebas").fontSize(30).text("THIS CERTIFIES THAT", 60, 140, { characterSpacing: 2 });
-  doc.fillColor(WHITE).font("Bebas").fontSize(64).text(c.name.toUpperCase(), 60, 172, { width: W - 120 });
+  const name = c.name.toUpperCase();
+  const nameSize = fit(name, 64, 30);
+  doc.fillColor(WHITE).font("Bebas").fontSize(nameSize).text(name, 60, 172 + (64 - nameSize) * 0.8, { width: LEFT_W });
   doc.fillColor(GRAY).font("Helvetica").fontSize(13)
-    .text("completed the CTS onboarding modules and passed the final exam, earning the title", 60, 252, { width: W - 340 });
-  doc.fillColor(ORANGE).font("Bebas").fontSize(48).text(cert.title.toUpperCase(), 60, 280, { width: W - 340 });
+    .text("completed the CTS Certification and passed the final exam, earning the title", 60, 252, { width: LEFT_W });
+  const title = cert.title.toUpperCase();
+  doc.fillColor(ORANGE).font("Bebas").fontSize(fit(title, 48, 28)).text(title, 60, 280, { width: LEFT_W });
 
   // Title block.
   const y0 = H - 150;
@@ -74,11 +109,18 @@ export async function certificatePdf(c: Certificate, baseUrl: string): Promise<B
   cell("CERTIFICATE ID", c.id, 60 + col * 2, y0, col);
   cell("VERIFY AT", url.replace(/^https?:\/\//, ""), 60, y0 + 45, W - 330);
 
-  // Stamp + QR code.
-  doc.save().rotate(-10, { origin: [W - 170, 200] });
-  doc.lineWidth(3).strokeColor(ORANGE).rect(W - 260, 165, 180, 70).stroke();
-  doc.fillColor(ORANGE).font("Bebas").fontSize(34).text("APPROVED", W - 260, 175, { width: 180, align: "center" });
-  doc.font("Helvetica").fontSize(7).text("CTS · NO BULL, JUST BUILD", W - 260, 213, { width: 180, align: "center" });
+  // Right column, centered over the QR code: the player's crew member as it finished the game, then the stamp.
+  const cx = W - 165;
+  drawHero(doc, look, cx, 56, 5); // 60 x 80 pt
+  doc.rect(cx - 45, 137, 90, 6).fill(ORANGE); // steel beam the hero stands on
+  for (let x = cx - 39; x < cx + 42; x += 12) doc.rect(x, 139, 2, 2).fill(NAVY);
+  doc.fillColor(WHITE).font("Bebas").fontSize(13).text("AS-BUILT", cx - 90, 149, { width: 180, align: "center", characterSpacing: 1 });
+  doc.fillColor(GRAY).font("Helvetica").fontSize(6.5).text("FINAL LOOK IN THE GAME", cx - 90, 163, { width: 180, align: "center" });
+
+  doc.save().rotate(-10, { origin: [cx, 262] });
+  doc.lineWidth(3).strokeColor(ORANGE).rect(cx - 85, 230, 170, 64).stroke();
+  doc.fillColor(ORANGE).font("Bebas").fontSize(32).text("APPROVED", cx - 85, 238, { width: 170, align: "center" });
+  doc.font("Helvetica").fontSize(7).text("CTS · NO BULL, JUST BUILD", cx - 85, 274, { width: 170, align: "center" });
   doc.restore();
   doc.rect(W - 240, y0 - 30, 150, 150).fill(WHITE);
   doc.image(qr, W - 235, y0 - 25, { width: 140 });

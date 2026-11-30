@@ -260,6 +260,8 @@ export interface VerifyResult {
   name?: string;
   pct?: number;
   issuedAt?: number;
+  /** The title the certificate grants (config/certification.json). */
+  title?: string;
 }
 
 /** Something a player handed in for a module: a text answer and/or a file. Kept for managers; never reviewed. */

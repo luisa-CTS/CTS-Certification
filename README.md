@@ -1,6 +1,6 @@
 # CTS Onboarding · No Bull, Just Build
 
-**One onboarding for everyone**, played as a platformer, ending in the *CTS Certified BIM Modeler* certificate.
+**One onboarding for everyone**, played as a platformer, ending in the *CTS No-Bull BIM Builder* certificate.
 Outside candidates and new CTS hires go through the same thing at **`/certification`**.
 
 ## How it works

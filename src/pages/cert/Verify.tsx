@@ -43,7 +43,7 @@ export function Verify({ initialId }: { initialId: string }) {
               <span className="badge approved">VALID</span>
               <h2>{result.name}</h2>
               <p>
-                holds the <strong>CTS Certified BIM Modeler</strong> certificate, issued{" "}
+                holds the <strong>{result.title ?? "CTS Certification"}</strong> certificate, issued{" "}
                 {new Date(result.issuedAt!).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })} with a
                 final exam score of {result.pct}%.
               </p>

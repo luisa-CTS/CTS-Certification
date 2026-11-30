@@ -1,7 +1,8 @@
 // All game art is original pixel art generated at runtime on canvases (no external assets),
 // in the CTS palette: navy #0D1D2C, orange #FF582B, concrete white and steel grays.
 import Phaser from "phaser";
-import { DEFAULT_WEAR, gearById, type GearSlot } from "../../../shared/gear";
+import { DEFAULT_WEAR, type GearSlot } from "../../../shared/gear";
+import { heroPalette, heroRows, type HeroFrame } from "../../../shared/hero";
 import { makeStageProps } from "./props";
 
 export const CTS = {
@@ -86,77 +87,16 @@ function stencil(ctx: CanvasRenderingContext2D, text: string, x: number, y: numb
 
 // ---------- hero: CTS crew member (white hard hat, orange hi-vis vest) ----------
 
-const HERO_TOP = [
-  "....YYYY....",
-  "...YYHYYY...",
-  "...YYYYYYYYY",
-  "....SSSS....",
-  "....SSESE...",
-  "....SSSSS...",
-];
-const HERO_BODY = [
-  "...OOBBOO...",
-  "..SOOBBOOS..",
-  "..SOWBBWOS..",
-  "...OOOOOO...",
-  "...LLLLLL...",
-];
-const HERO_BODY_JUMP = [
-  "S..OOBBOO..S",
-  "S.OOOBBOOO.S",
-  "..OOWBBWOO..",
-  "...OOOOOO...",
-  "...LLLLLL...",
-];
-const LEGS = {
-  idle: ["...PPPPPP...", "...PP..PP...", "...PP..PP...", "..bbb..bbb..", "..bbb..bbb.."],
-  walk1: ["...PPPPPP...", "...PP..PP...", "..PP....PP..", ".PP......PP.", "bbb......bbb"],
-  walk2: ["...PPPPPP...", "....PPPP....", "....PPPP....", "....PPPP....", "...bbbbbb..."],
-};
-
 /**
  * The hero, dressed in the gear the player wears (shared/gear.ts) plus small badges for earned power-up icons
  * (belt, radio, tape, stamp). Default gear keeps the classic look: white hat, orange vest, brown boots.
+ * The pixel rows live in shared/hero.ts so the certificate PDF draws the same character.
  * `prefix` lets the gear shop render a preview without touching the live frames.
  */
 export function makeHero(scene: Phaser.Scene, earned: Set<string>, wearing: Record<GearSlot, string> = DEFAULT_WEAR, prefix = "hero") {
-  const gear = Object.assign({}, ...Object.values(wearing).map((id) => gearById(id)?.colors ?? {})) as Palette;
-  const plain = (slot: GearSlot) => wearing[slot] === DEFAULT_WEAR[slot];
-  const pal: Palette = {
-    Y: plain("hat") && earned.has("hat") ? "#FFD700" : gear.Y ?? CTS.white,
-    H: gear.H ?? CTS.orange,
-    S: "#F2C29B",
-    E: gear.E ?? (earned.has("goggles") ? "#39C5FF" : "#1B1B1B"),
-    O: gear.O ?? CTS.orange,
-    W: plain("vest") && earned.has("vest") ? "#FFF06A" : gear.W ?? CTS.orange,
-    B: CTS.navy3,
-    P: "#2B3F55",
-    L: earned.has("belt") ? "#8B5A2B" : "#2B3F55",
-    b: gear.b ?? "#4A2C17",
-    K: "#1B1B1B",
-    T: gear.T ?? "#FFE14D",
-    t: gear.t ?? "#7FE0FF",
-    R: CTS.orange,
-    M: gear.M ?? CTS.orange,
-    D: gear.D ?? "#7FB3FF",
-    d: gear.d ?? "#3F6FA8",
-  };
-  const frames: Record<string, string[]> = {
-    [`${prefix}-0`]: [...HERO_TOP, ...HERO_BODY, ...LEGS.idle],
-    [`${prefix}-1`]: [...HERO_TOP, ...HERO_BODY, ...LEGS.walk1],
-    [`${prefix}-2`]: [...HERO_TOP, ...HERO_BODY, ...LEGS.walk2],
-    [`${prefix}-3`]: [...HERO_TOP, ...HERO_BODY_JUMP, ...LEGS.walk1],
-  };
-  for (const [key, rows] of Object.entries(frames)) {
-    const r = rows.map((row) => [...row]);
-    if (earned.has("radio")) { r[7][10] = "K"; r[6][10] = "K"; r[5][10] = "K"; }
-    if (earned.has("tape")) { r[10][2] = "T"; r[10][3] = "T"; }
-    if (earned.has("stamp")) { r[1][4] = "R"; r[1][6] = "R"; }
-    if (wearing.extra === "extra-muffs") { r[3][4] = "M"; r[4][4] = "M"; }
-    if (wearing.extra === "extra-roll") { r[6][1] = "D"; r[7][1] = "D"; r[8][1] = "D"; r[9][1] = "d"; }
-    if (wearing.extra === "extra-tablet") { r[7][10] = "t"; r[8][10] = "T"; r[7][11] = "T"; r[8][11] = "T"; }
-    pixels(scene, key, r.map((row) => row.join("")), pal);
-  }
+  const pal = heroPalette(earned, wearing);
+  const frames: [string, HeroFrame][] = [[`${prefix}-0`, "idle"], [`${prefix}-1`, "walk1"], [`${prefix}-2`, "walk2"], [`${prefix}-3`, "jump"]];
+  for (const [key, frame] of frames) pixels(scene, key, heroRows(frame, earned, wearing), pal);
 }
 
 // ---------- enemies ----------

@@ -25,7 +25,7 @@ export function Landing({ onSignedIn }: { onSignedIn: (me: CandidateMe) => void 
           </h1>
           <p className="lead">
             Want to model with CTS? Learn how we build, play it as a game, pass the final exam and earn the{" "}
-            <strong>{info?.title ?? "CTS Certified BIM Modeler"}</strong> certificate. Certified modelers join our talent pool.
+            <strong>{info?.title ?? "CTS No-Bull BIM Builder"}</strong> certificate. Certified modelers join our talent pool.
           </p>
 
           <ol className="cert-steps">
